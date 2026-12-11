@@ -119,6 +119,12 @@
         });
         if (res.ok) {
           chip.remove();
+          if (!container.querySelector('.skill-chip')) {
+            const empty = document.createElement('span');
+            empty.className = 'skill-empty';
+            empty.textContent = 'Навыки не указаны';
+            container.insertBefore(empty, addBtn);
+          }
         }
       }
     });
@@ -159,7 +165,13 @@
       const chip = document.createElement("span");
       chip.className = "skill-chip";
       chip.dataset.id = id;
-      chip.innerHTML = `${name} <button type="button" class="remove-skill-btn" aria-label="Удалить" title="Удалить">×</button>`;
+      chip.textContent = name + ' ';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-skill-btn';
+      remove.setAttribute('aria-label', 'Удалить');
+      remove.textContent = '×';
+      chip.appendChild(remove);
 
       container.insertBefore(chip, addBtn);
 
@@ -183,3 +195,4 @@
     }
   });
 })();
+

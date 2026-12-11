@@ -73,15 +73,14 @@
             const a = document.createElement("a");
             a.href = `/users/${userId}`;
             a.id = `participant-${userId}`;
-            a.innerHTML = `
-              <div class="participant-item">
-                <img src="${userAvatar}" alt="Аватар" class="participant-avatar">
-                <div class="participant-info">
-                  <span class="participant-name">${userName}</span>
-                  <span class="participant-role">Участник</span>
-                </div>
-              </div>
-            `;
+            a.className = "participant-item";
+            const avatar = document.createElement("img");
+            avatar.src = userAvatar;
+            avatar.className = "participant-avatar";
+            avatar.alt = "Аватар";
+            const label = document.createElement("span");
+            label.textContent = userName + " — Участник";
+            a.append(avatar, label);
             participantsList.appendChild(a);
 
             participantsCount.textContent = parseInt(participantsCount.textContent) + 1;
@@ -111,3 +110,4 @@
     }
   });
 })();
+
